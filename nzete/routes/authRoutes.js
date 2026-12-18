@@ -812,8 +812,7 @@ router.get("/support", (req, res) => {
             }
         </style>
     </head>
-
-    <body>
+        <body>
         <div class="container">
             <h1>Nzete Support</h1>
 
@@ -822,31 +821,77 @@ router.get("/support", (req, res) => {
 
             <h2>FAQ</h2>
             <p><strong>What is Nzete?</strong><br>
-            Nzete is a learning and reading companion designed to help users explore stories and improve reading skills.</p>
+            Nzete is a learning and reading companion designed to help users explore stories, develop reading skills and enjoy interactive learning.</p>
 
             <p><strong>I cannot log in.</strong><br>
-            Ensure your email and password are correct. If issues continue, contact us.</p>
+            Please check that your email address and password are correct. If the problem continues, contact us at <span class="email">salaarnold14@gmail.com</span>.</p>
+
+            <p><strong>How do I change my profile picture?</strong><br>
+            Open your profile and select a picture from your photo library. Nzete uploads only the image you choose for your profile.</p>
 
             <p><strong>How do I delete my account?</strong><br>
-            Email <span class="email">salaarnold14@gmail.com</span> with the subject “Delete My Account”.</p>
+            You can delete your account directly within the Nzete app settings, or request account deletion by contacting <span class="email">salaarnold14@gmail.com</span>.</p>
 
             <h2>Privacy Policy</h2>
-            <p>Nzete collects only essential information such as email, username, and basic usage data.</p>
+            <p><strong>Privacy Policy for Nzete</strong><br>
+            Nzete respects your privacy and is committed to protecting your personal information.</p>
+
+            <p><strong>Information We Collect</strong><br>
+            To provide and improve our services, Nzete may collect:</p>
             <ul>
-                <li>We do NOT collect advertising identifiers</li>
-                <li>We do NOT collect device tracking data</li>
-                <li>We do NOT collect location data</li>
-                <li>We do NOT collect cross‑app tracking data</li>
+                <li><strong>Email address:</strong> Used for account registration, login and account-related communications.</li>
+                <li><strong>Username:</strong> Used to identify and personalise user profiles.</li>
+                <li><strong>Profile pictures:</strong> Images voluntarily selected and uploaded by users.</li>
+                <li><strong>Usage data:</strong> Information about how users interact with the application, where analytics features are enabled.</li>
+                <li><strong>Technical information:</strong> Information collected by integrated services for functionality, diagnostics or advertising, where applicable.</li>
             </ul>
-            <p>We do not sell or share your data for advertising.</p>
+
+            <p><strong>Photo Library Access</strong><br>
+            Nzete accesses your photo library only when you choose to select a profile picture.</p>
+            <ul>
+                <li>Users choose which picture to upload.</li>
+                <li>Nzete uploads the selected picture to provide profile functionality.</li>
+                <li>Nzete does not intentionally upload your entire photo library.</li>
+                <li>Profile pictures may be associated with user accounts.</li>
+            </ul>
+
+            <p><strong>How We Use Your Information</strong><br>
+            We use personal information to:</p>
+            <ul>
+                <li>Create and manage user accounts.</li>
+                <li>Display usernames and profile pictures.</li>
+                <li>Provide reading and learning features.</li>
+                <li>Maintain application security and performance.</li>
+                <li>Improve application functionality.</li>
+            </ul>
+
+            <p><strong>Third-Party Services</strong><br>
+            Nzete may use third-party services for application functionality, analytics and advertising. Where these services are integrated, they may process technical information according to their respective privacy practices.</p>
+
+            <p><strong>Data Security</strong><br>
+            We aim to protect user information through appropriate security measures.</p>
+
+            <p><strong>Account Deletion</strong><br>
+            Users may delete their accounts directly within the app or request deletion of their accounts and associated personal information by contacting <span class="email">salaarnold14@gmail.com</span>.</p>
+
+            <p><strong>Contact</strong><br>
+            For privacy-related questions, contact <span class="email">salaarnold14@gmail.com</span>.</p>
 
             <h2>Terms of Service</h2>
-            <p>By using Nzete, you agree not to misuse the app, attempt unauthorized access, or upload harmful content.</p>
-            <p>All content is protected by copyright.</p>
-            <p>For questions, email <span class="email">salaarnold14@gmail.com</span>.</p>
+            <p>By using Nzete, you agree to use the application responsibly.</p>
+            <p>Users must not:</p>
+            <ul>
+                <li>Attempt unauthorised access.</li>
+                <li>Upload harmful or unlawful content.</li>
+                <li>Misuse the application's services.</li>
+                <li>Violate intellectual property rights.</li>
+            </ul>
+            <p>Content provided by Nzete is protected by applicable copyright laws.</p>
+            <p>For questions, contact <span class="email">salaarnold14@gmail.com</span>.</p>
 
             <h2>App Description</h2>
-            <p>Nzete – Learn & Read with Fun. Your interactive learning companion designed to make reading enjoyable, engaging, and accessible.</p>
+            <p><strong>Nzete: Learn &amp; Read with Fun</strong><br>
+            Nzete is your interactive learning companion, designed to make reading enjoyable, engaging and accessible. Explore stories, develop your reading skills and personalise your learning experience.</p>
 
             <div class="footer">
                 © ${new Date().getFullYear()} Nzete App — All Rights Reserved
