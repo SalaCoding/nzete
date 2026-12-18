@@ -1,14 +1,8 @@
 import { useState, useCallback } from 'react';
-import * as ImagePicker from '
-
-
-
-
-
-';
+import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { SaveFormat } from 'expo-image-manipulator';
-import { useAuthUserStore, updateUser } from '../library/authUserStore'; // <-- import updateUser
+import { useAuthUserStore, updateUser } from '../library/authUserStore';
 import { API_URL } from '../constants/api';
 
 export const useProfilePicture = () => {
