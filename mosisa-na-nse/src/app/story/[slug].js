@@ -32,12 +32,13 @@ export default function StoryPage() {
   const [rating, setRating] = useState(0);
   const [hasRated, setHasRated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [submissionMessage, setSubmissionMessage] = useState(null);
   const [error, setError] = useState(null);
 
   const { fetchRatedStories, fetchRatingStats } = useStoryStore.getState();
   const { token, user } = useAuthUserStore();
-  const { setCurrentStory } = useStoryStore();
+  const setCurrentStory = useStoryStore((state) => state.setCurrentStory);
   const { slug: slugParam } = useLocalSearchParams();
   
   // Handle array or string slug from expo-router
@@ -47,13 +48,16 @@ export default function StoryPage() {
 
   const shareStory = useShareStory();
 
-  const fetchStoryData = useCallback(async () => {
+  const fetchStoryData = useCallback(async (isPullToRefresh = false) => {
     if (!apiSlug || !token) {
       console.warn('Skipping fetch: missing slug or token');
       return;
     }
-
+    if (isPullToRefresh) {
+    setIsRefreshing(true);
+    } else {
     setIsLoading(true);
+    }
     try {
       const url = `/singa/blog/story/${encodeURIComponent(apiSlug)}`;
       const data = await fetchProtected(url);
@@ -98,8 +102,7 @@ export default function StoryPage() {
     } catch (err) {
       console.warn('Rating hydration failed:', err);
     }
-}, [story, token]);
-
+}, [story?._id, token]);
 
   const submitRating = useCallback(async () => {
     if (!story?._id || rating === 0) {
@@ -140,15 +143,22 @@ export default function StoryPage() {
     });
   }
 }, [story?._id, fetchRating]);
-  useEffect(() => {
-    const subscription = addNetworkStateListener(({ isInternetReachable }) => {
-      if (isInternetReachable) {
-        fetchStoryData();
-        if (story?._id) fetchRating();
-      }
-    });
-    return () => subscription.remove();
-  }, [fetchStoryData, fetchRating, story?._id]);
+
+  const wasOffline = useRef(false);
+
+useEffect(() => {
+  const subscription = addNetworkStateListener(({ isInternetReachable }) => {
+    if (isInternetReachable === false) {
+      wasOffline.current = true;
+    } else if (isInternetReachable && wasOffline.current) {
+      wasOffline.current = false;
+      fetchStoryData();
+      if (story?._id) fetchRating();
+    }
+  });
+  return () => subscription.remove();
+}, [fetchStoryData, fetchRating, story?._id]);
+
   const onRefresh = useCallback(() => {
     fetchStoryData();
   }, [fetchStoryData]);
@@ -202,7 +212,7 @@ export default function StoryPage() {
           style={{ flex: 1, backgroundColor: 'white' }}
           contentContainerStyle={{ padding: 20 }}
           refreshControl={
-            <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
+            <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
           }
           keyboardShouldPersistTaps="handled"
           scrollEventThrottle={24}
