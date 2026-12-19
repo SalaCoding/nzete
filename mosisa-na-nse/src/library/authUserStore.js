@@ -13,7 +13,7 @@ const zustandStorage = {
       if (typeof window !== 'undefined' && window.localStorage) {
         return localStorage.getItem(key);
       }
-      return null; // Return null during server-side builds
+      return null; 
     }
     return await SecureStore.getItemAsync(key);
   },
