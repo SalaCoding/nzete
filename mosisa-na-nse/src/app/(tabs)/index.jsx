@@ -165,6 +165,7 @@ export default function Index() {
       return (
         <View style={styles.errorContainer}>
           <Text style={styles.emptyListText}>Masolo ezali te mpo na sikoyo.</Text>
+          <Button title="Meka lisusu" onPress={fetchStories} color="rgb(38, 154, 155)" />
         </View>
       );
     }

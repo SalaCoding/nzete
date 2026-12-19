@@ -69,12 +69,6 @@ export default ({ config }) => ({
     "expo-font",
     "expo-image",
      "expo-status-bar",
-    [
-      "expo-image-picker",
-      {
-        photoPermission: "Nzete access your photos library so you can select a picture to upload as your profile photo. Your selected image will be displayed on your Nzete profile.", 
-      }
-    ],
     ["expo-build-properties", {
       buildReactNativeFromSource: false,
       android: {

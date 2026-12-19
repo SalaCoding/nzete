@@ -27,7 +27,7 @@ const fetchRatingFromServer = async (storyId, slug, token) => {
     throw new Error(`Fetch rating failed: ${message}`);
   }
 
-  return data;
+  return Number(data.rating ?? data.score ?? data.userRating ?? 0);
 };
 
 // Submit a new rating to the server
@@ -44,7 +44,7 @@ async function submitRatingToServer(storyId, slug, score, token) {
       body: JSON.stringify({ score }),
     });
 
-    const json = await res.json();
+    const json = await res.json().catch(() => null);
     console.log('[submitRatingToServer] Response:', json);
 
     return typeof json?.score === 'number' ? json.score : score;
