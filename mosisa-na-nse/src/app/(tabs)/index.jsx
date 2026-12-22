@@ -61,13 +61,13 @@ export default function Index() {
   };
 
   const fetchStories = useCallback(async () => {
+    if (!token) {
+    setIsLoading(false);
+    return;
+  }
+
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
-    }
-
-    if (!token) {
-      setIsLoading(false);
-      return;
     }
 
     setIsLoading(true);
@@ -78,7 +78,7 @@ export default function Index() {
 
     const timeoutId = setTimeout(() => {
       controller.abort();
-    }, 30000);
+    }, 50000);
 
     try {
       const response = await fetch(`${Api_Url}?page=1&limit=20`, {

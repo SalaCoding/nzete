@@ -11,6 +11,7 @@ export default ({ config }) => ({
   ios: {
   ...config.ios,
   icon: "./assets/images/icon_nzete@1.png",
+  useCocoaPods: false,
   supportsTablet: true,
   bundleIdentifier: "com.salacoding.mosisananse",
   googleServicesFile: process.env.IOS_GOOGLE_SERVICES_FILE,
@@ -69,17 +70,16 @@ export default ({ config }) => ({
     "expo-font",
     "expo-image",
      "expo-status-bar",
+     "expo-system-ui",
     ["expo-build-properties", {
-      buildReactNativeFromSource: false,
+      buildReactNativeFromSource: true,
       android: {
         compileSdkVersion: 36,
         targetSdkVersion: 36,
         buildToolsVersion: "36.0.0",
-        "buildReactNativeFromSource": true
       },
       ios: {
         deploymentTarget: "16.4",
-        "buildReactNativeFromSource": true
       }
     }],
   ],
